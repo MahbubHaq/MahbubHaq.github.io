@@ -5,7 +5,7 @@ labels: ["demo-access"]
 body:
   - type: markdown
     attributes:
-      value: "This registration is **public** and is linked to your GitHub account. Do not enter private information. Keep the title as it is."
+      value: "This registration is **public** and is linked to your GitHub account. Do not enter private information."
   - type: input
     id: organization
     attributes:

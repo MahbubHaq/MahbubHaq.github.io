@@ -20,7 +20,7 @@
     verified = false;
     refresh();
     if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(user)) {
-      msg.textContent = "Enter a valid GitHub username.";
+      msg.textContent = "GitHub usernames have no spaces. Yours is the last part of your profile address: github.com/username";
       return;
     }
     msg.textContent = "Checking\u2026";
@@ -28,7 +28,7 @@
       const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=20&creator=${encodeURIComponent(user)}`, { cache: "no-store" });
       if (r.status === 403 || r.status === 429) throw new Error("GitHub's hourly limit was reached. Try again later.");
       const list = r.ok ? await r.json() : [];
-      verified = list.some((i) => !i.pull_request && /^Demo access/i.test(i.title));
+      verified = list.some((i) => !i.pull_request && (i.labels || []).some((l) => l.name === "demo-access"));
       if (verified) S.log(`GitHub registration verified: ${user}`);
       msg.textContent = verified ? `Registered as ${user}. You can run the checks.` : "No registration found for that username. Submit the form first, then verify again.";
     } catch (e) {

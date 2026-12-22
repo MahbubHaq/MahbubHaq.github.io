@@ -177,13 +177,13 @@
   async function verify() {
     const u = $("user").value.trim().replace(/^@/, "");
     verified = false;
-    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(u)) $("vmsg").textContent = "Enter a valid GitHub username.";
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(u)) $("vmsg").textContent = "GitHub usernames have no spaces. Yours is the last part of your profile address: github.com/username";
     else {
       $("vmsg").textContent = "Checking\u2026";
       try {
         const r = await net(`https://api.github.com/repos/MahbubHaq/MahbubHaq.github.io/issues?state=all&per_page=20&creator=${encodeURIComponent(u)}`, { cache: "no-store" });
         if (r.status === 403 || r.status === 429) throw new Error("GitHub's hourly limit was reached. Try again later.");
-        verified = r.ok && (await r.json()).some((i) => !i.pull_request && /^Demo access/i.test(i.title));
+        verified = r.ok && (await r.json()).some((i) => !i.pull_request && (i.labels || []).some((l) => l.name === "demo-access"));
         $("vmsg").textContent = verified ? `Registered as ${u}.` : "No registration found. Submit the form first, then verify again.";
         if (verified) S.log(`GitHub registration verified: ${u}`);
       } catch (e) { $("vmsg").textContent = e.message || "GitHub could not be reached."; }
