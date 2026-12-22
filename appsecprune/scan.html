@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://api.osv.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Run all checks on your project · AppSecPrune</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../assets/session.js" defer></script>
+<script src="../assets/engine.js" defer></script>
+<script src="scan.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">M. Mahbubul <span>Haq</span></a>
+  <nav><a href="../guide.html">How it works</a><a href="../#projects">Projects</a><a href="../terms.html">Terms</a><a href="https://github.com/MahbubHaq" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<div class="hero slim"><div class="wrap">
+  <span class="tag light">Browser edition</span>
+  <h1>Run all checks on your project</h1>
+  <p class="lead">Choose a folder and test it with all 12 features. Your files are read in this browser and are not uploaded.</p>
+</div></div>
+
+<section class="demo"><div class="wrap">
+  <div class="demobar"><b>AppSecPrune</b><span id="need" aria-live="polite">Loading&hellip;</span>
+    <button class="btn primary" id="runall" type="button">&#9654; Run all checks</button></div>
+  <div class="console-grid">
+    <aside class="panel" id="setup">
+      <h3>1. Your name</h3>
+      <div data-session-gate></div>
+      <h3>2. Project folder</h3>
+      <div id="pickbox"><button class="btn light wide" id="pick" type="button" disabled>Choose a folder</button>
+        <input type="file" id="dir" webkitdirectory multiple hidden>
+        <p class="fine" id="picked" aria-live="polite">Choose the top folder of your project.</p></div>
+      <h3>3. Features to run</h3>
+      <div id="tasks" class="tasks"></div>
+      <div class="sel"><button type="button" class="link" id="all">Select all</button> &middot; <button type="button" class="link" id="none">Clear</button></div>
+      <label class="agree"><input type="checkbox" id="osv"> <span>Look up known vulnerabilities. This sends package names and versions to OSV.dev, a public service.</span></label>
+      <label class="agree days"><span>Warn when a certificate expires within <input type="number" id="days" value="30" min="0" max="999"> days</span></label>
+      <h3>4. Terms</h3>
+      <label class="agree"><input type="checkbox" id="agree"> <span>I own this project or have permission to test it, and I agree to the
+        <a href="../terms.html" target="_blank" rel="noopener">Terms of Use &amp; Disclaimer</a>.</span></label>
+      <h3>5. Register with GitHub</h3>
+      <p class="fine">Use is recorded against your GitHub account in a <b>public</b> issue. Do not include private information.</p>
+      <a class="btn light wide" target="_blank" rel="noopener" href="https://github.com/MahbubHaq/MahbubHaq.github.io/issues/new?template=demo-access.yml">Open registration form</a>
+      <div class="verify"><input type="text" id="user" maxlength="39" autocomplete="off" spellcheck="false" placeholder="Your GitHub username" aria-label="Your GitHub username">
+        <button class="btn light" id="check" type="button">Verify</button></div>
+      <p class="fine" id="vmsg" aria-live="polite">Submit the form once, then verify your username.</p>
+      <button class="btn primary wide" id="runsel" type="button" disabled>&#9654; Run selected</button>
+    </aside>
+    <div class="panel run">
+      <div class="runhead"><h3 id="status">Ready</h3><div class="bar"><div id="progress"></div></div></div>
+      <div class="quad">
+        <section class="box"><h4>Feature Task status</h4><div id="states" class="states"></div></section>
+        <section class="box"><h4>Workflow</h4><p class="fine" id="wfname">Shows the steps of the feature that is running.</p><ol id="wf" class="wf"></ol></section>
+        <section class="box"><h4>Output</h4><div id="log" class="log" aria-live="polite"><div class="muted">Live output appears here. Follow steps 1 to 5, then press Run all checks.</div></div></section>
+        <section class="box"><h4>Wireshark / network</h4><div id="net" class="log net"><div class="muted">Every network request of this page appears here: time, address, result, size.</div></div>
+          <p class="fine">A web page cannot capture packets. Wireshark packet capture and the TLS handshake view need the AppSecPrune program.</p></section>
+      </div>
+      <div id="results" class="results hidden">
+        <div class="kpis" id="kpis"></div>
+        <h3>Results: select a feature to open it</h3>
+        <div id="details"></div>
+        <div class="actions"><button class="btn primary" id="save" type="button">Download report</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="notice"><b>What this page does not do:</b> it does not start your application. Steps marked "Needs program", such as running unit
+    tests, sending API requests, live database tests, a real TLS handshake and attacking a web address, need the AppSecPrune program.
+    This is a separate, simpler edition, so its results can differ from the program's. <a href="./">See a full recorded scan</a>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Mohammad Mahbubul Haq. All rights reserved.</span>
+  <span><a href="../terms.html">Terms of Use &amp; Disclaimer</a> · <a href="../">Home</a></span>
+</div></footer>
+</body>
+</html>
