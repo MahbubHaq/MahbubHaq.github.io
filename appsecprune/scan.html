@@ -19,7 +19,7 @@
 </div></header>
 
 <div class="hero slim"><div class="wrap">
-  <span class="tag light">Browser edition</span>
+  <span class="tag light">Browser edition &middot; Version 1.0</span>
   <h1>Run all checks on your project</h1>
   <p class="lead">Paste a GitHub address or choose a folder, and test it with all 12 features. Files are read in this browser and are not uploaded.</p>
 </div></div>
@@ -61,8 +61,8 @@
         <section class="box"><h4>Feature Task status</h4><div id="states" class="states"></div></section>
         <section class="box"><h4>Workflow</h4><p class="fine" id="wfname">Shows the steps of the feature that is running.</p><ol id="wf" class="wf"></ol></section>
         <section class="box"><h4>Output</h4><div id="log" class="log" aria-live="polite"><div class="muted">Live output appears here. Follow steps 1 to 5, then press Run all checks.</div></div></section>
-        <section class="box"><h4>Wireshark / network</h4><div id="net" class="log net"><div class="muted">Every network request of this page appears here: time, address, result, size.</div></div>
-          <p class="fine">A web page cannot capture packets. Wireshark packet capture and the TLS handshake view need the AppSecPrune program.</p></section>
+        <section class="box"><h4>This page's web requests</h4><div id="net" class="log net"><div class="muted">Web requests that this page makes appear here, such as reading your project's files from GitHub.</div></div>
+          <p class="fine">This is <b>not</b> Wireshark and shows no packets or test results. A web page cannot capture packets; Wireshark is in the AppSecPrune program, in its right column.</p></section>
       </div>
       <div id="results" class="results hidden">
         <div class="kpis" id="kpis"></div>
@@ -73,8 +73,8 @@
         <div class="loghelp" id="logfiles">
           <h3>How to access the log files</h3>
           <p><b>This run, on this page:</b> press <b>Download log</b>. Your browser saves a text file named
-            <code>AppSecPrune-&hellip;-log.txt</code>, usually in your <b>Downloads</b> folder. It has the output, every check and the
-            network requests. Nothing is stored on GitHub, so download it before you close or reload this page.</p>
+            <code>AppSecPrune-&hellip;-log.txt</code>, usually in your <b>Downloads</b> folder. It has the output, every check and
+            this page's web requests. Nothing is stored on GitHub, so download it before you close or reload this page.</p>
           <p><b>Full scans run on GitHub</b> (repository owner only, sign in first):</p>
           <ol>
             <li>Open <a href="https://github.com/MahbubHaq/AppSecPrune/tree/scan-results" target="_blank" rel="noopener">AppSecPrune, branch <b>scan-results</b></a>.</li>

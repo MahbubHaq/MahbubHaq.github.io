@@ -320,7 +320,7 @@
         if (c.fix) text.push(`      How to correct: ${c.fix}`);
       });
     });
-    text.push("", "=== Network requests ===", ...lines("net"));
+    text.push("", "=== This page's web requests (not a packet capture) ===", ...lines("net"));
     const a = el("a");
     a.href = URL.createObjectURL(new Blob([text.join("\r\n")], { type: "text/plain" }));
     a.download = `AppSecPrune-${folder.replace(/[^\w.-]+/g, "_")}-log.txt`;
