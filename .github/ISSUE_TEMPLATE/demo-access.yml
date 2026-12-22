@@ -1,0 +1,26 @@
+name: Demo access
+description: Register to launch the AppSecPrune demo
+title: "Demo access"
+labels: ["demo-access"]
+body:
+  - type: markdown
+    attributes:
+      value: "This registration is **public** and is linked to your GitHub account. Do not enter private information. Keep the title as it is."
+  - type: input
+    id: organization
+    attributes:
+      label: Organization (optional)
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Purpose
+      options: ["Recruiting / hiring", "Technical review", "Learning", "Other"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: "I have read and agree to the [Terms of Use & Disclaimer](https://mahbubhaq.github.io/terms.html), and I agree that my use of the demo is recorded against my GitHub account."
+          required: true

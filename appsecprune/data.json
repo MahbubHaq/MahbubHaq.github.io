@@ -1,0 +1,681 @@
+{
+ "target": {
+  "name": "pygoat",
+  "url": "https://github.com/adeyosemanputra/pygoat"
+ },
+ "generated": "2026-12-22 00:11:20 UTC",
+ "levels": [
+  "Critical",
+  "High",
+  "Medium",
+  "Minor",
+  "Warning"
+ ],
+ "totals": {
+  "PASS": 355,
+  "FAIL": 350,
+  "SKIP": 207,
+  "Critical": 28,
+  "High": 151,
+  "Medium": 127,
+  "Minor": 44,
+  "Warning": 214
+ },
+ "occurrences": 1096,
+ "tasks": [
+  {
+   "task": "API Test",
+   "ok": true,
+   "seconds": 0.0,
+   "pass": 0,
+   "fail": 0,
+   "occurrences": 0,
+   "skip": 1,
+   "levels": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/api-test.html",
+   "top": []
+  },
+  {
+   "task": "Certificate-Check",
+   "ok": true,
+   "seconds": 0.1,
+   "pass": 0,
+   "fail": 0,
+   "occurrences": 0,
+   "skip": 0,
+   "levels": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "Result: 0 passed, 0 failed",
+   "report": "reports/certificate-check.html",
+   "top": []
+  },
+  {
+   "task": "Code Quality (SonarQube-style)",
+   "ok": false,
+   "seconds": 0.1,
+   "pass": 1,
+   "fail": 39,
+   "occurrences": 261,
+   "skip": 0,
+   "levels": {
+    "Critical": 0,
+    "High": 9,
+    "Medium": 15,
+    "Minor": 15,
+    "Warning": 0
+   },
+   "result": "Result: Quality gate FAILED  (bugs 42, vulnerabilities 53, hotspots 47, smells 116, duplication 7.4%)",
+   "report": "reports/code-quality-sonarqube-style.html",
+   "top": [
+    {
+     "severity": "High",
+     "case": "Vulnerability S104: Possible binding to all interfaces",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S104; correct the code at this line",
+     "count": 24
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S201: Use of `debug=True` in Flask app detected",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S201; correct the code at this line",
+     "count": 19
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S324: Probable use of insecure hash functions in `hashlib`: `md5`",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S324; correct the code at this line",
+     "count": 3
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S301: `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security iss",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S301; correct the code at this line",
+     "count": 2
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S506: Probable use of unsafe loader `Loader` with `yaml.load`. Allows instantiation of arbitrary objects. Consider `",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S506; correct the code at this line",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S602: `subprocess` call with `shell=True` identified, security issue",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S602; correct the code at this line",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S307: Use of possibly insecure function; consider using `ast.literal_eval`",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S307; correct the code at this line",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S608: Possible SQL injection vector through string-based query construction",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S608; correct the code at this line",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "Vulnerability S113: Probable use of `requests` call without timeout",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S113; correct the code at this line",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "Security Hotspot S105: Possible hardcoded password assigned to: \"secret_key\"",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for S105; correct the code at this line",
+     "count": 27
+    },
+    {
+     "severity": "Medium",
+     "case": "Bug F401: `json` imported but unused",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for F401; correct the code at this line",
+     "count": 25
+    },
+    {
+     "severity": "Medium",
+     "case": "Bug F405: `DoItFast` may be undefined, or defined from star imports",
+     "fix": "see https://docs.astral.sh/ruff/rules/ for F405; correct the code at this line",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "task": "DB Test",
+   "ok": true,
+   "seconds": 0.0,
+   "pass": 0,
+   "fail": 0,
+   "occurrences": 0,
+   "skip": 1,
+   "levels": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/db-test.html",
+   "top": []
+  },
+  {
+   "task": "Dependency & Container Scan (Snyk-style)",
+   "ok": false,
+   "seconds": 124.6,
+   "pass": 7,
+   "fail": 243,
+   "occurrences": 411,
+   "skip": 0,
+   "levels": {
+    "Critical": 24,
+    "High": 111,
+    "Medium": 98,
+    "Minor": 10,
+    "Warning": 0
+   },
+   "result": "Result: FAILED - 411 issues (41 critical, 151 high); fail threshold: high",
+   "report": "reports/dependency-container-scan-snyk-style.html",
+   "top": [
+    {
+     "severity": "Critical",
+     "case": "werkzeug vulnerable: CVE-2024-34069 / PYSEC-2026-2043",
+     "fix": "upgrade Werkzeug to 3.0.3",
+     "count": 8
+    },
+    {
+     "severity": "Critical",
+     "case": "django vulnerable: CVE-2025-64459 / GHSA-frmv-pr5f-9mcr",
+     "fix": "upgrade Django to 4.2.26, 5.1.14, 5.2.8",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "django vulnerable: CVE-2023-31047 / GHSA-r3xc-prgr-mg9p",
+     "fix": "upgrade Django to 3.2.19, 4.1.9, 4.2.1",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pillow vulnerable: CVE-2026-112393 / GHSA-332p-7hrc-92wf",
+     "fix": "upgrade Pillow to 13.0.0",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pillow vulnerable: CVE-2026-112398 / GHSA-5x8w-8jj5-q52h",
+     "fix": "upgrade Pillow to 13.0.0",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pillow vulnerable: CVE-2026-112403 / GHSA-8g5g-8vmr-9782",
+     "fix": "upgrade Pillow to 13.0.0",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pillow vulnerable: CVE-2026-112900 / GHSA-w889-685w-c8fh",
+     "fix": "upgrade Pillow to 13.0.0",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pyjwt vulnerable: CVE-2026-102268 / GHSA-ffc3-869f-jxw9",
+     "fix": "upgrade PyJWT to 2.14.0",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pyyaml vulnerable: CVE-2019-20477 / GHSA-3pqx-4fqf-j49f",
+     "fix": "upgrade PyYAML to 5.2",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pyyaml vulnerable: CVE-2020-1747 / GHSA-6757-jp84-gxfx",
+     "fix": "upgrade PyYAML to 5.3.1",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "pyyaml vulnerable: CVE-2020-14343 / GHSA-8q59-q68h-6hv4",
+     "fix": "upgrade PyYAML to 5.4",
+     "count": 2
+    },
+    {
+     "severity": "Critical",
+     "case": "django vulnerable: CVE-2025-57833 / PYSEC-2025-105",
+     "fix": "upgrade Django to 4.2.24, 5.1.12, 5.2.6",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "task": "Python Lint",
+   "ok": false,
+   "seconds": 0.0,
+   "pass": 0,
+   "fail": 29,
+   "occurrences": 243,
+   "skip": 0,
+   "levels": {
+    "Critical": 0,
+    "High": 16,
+    "Medium": 0,
+    "Minor": 13,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/python-lint.html",
+   "top": [
+    {
+     "severity": "High",
+     "case": "S105: Possible hardcoded password assigned to: \"secret_key\"",
+     "fix": "Load the framework SECRET_KEY from the environment / secret store.",
+     "count": 27
+    },
+    {
+     "severity": "High",
+     "case": "S104: Possible binding to all interfaces",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 24
+    },
+    {
+     "severity": "High",
+     "case": "S201: Use of `debug=True` in Flask app detected",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 19
+    },
+    {
+     "severity": "High",
+     "case": "S106: Possible hardcoded password assigned to argument: \"password\"",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 9
+    },
+    {
+     "severity": "High",
+     "case": "S311: Standard pseudo-random generators are not suitable for cryptographic purposes",
+     "fix": "Schedule automated backups, document and drill the restore, measure RTO/RPO.",
+     "count": 4
+    },
+    {
+     "severity": "High",
+     "case": "S110: `try`-`except`-`pass` detected, consider logging the exception",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 3
+    },
+    {
+     "severity": "High",
+     "case": "S324: Probable use of insecure hash functions in `hashlib`: `md5`",
+     "fix": "Reissue the certificate / CSR signed with SHA-256 or stronger.",
+     "count": 3
+    },
+    {
+     "severity": "High",
+     "case": "S301: `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 2
+    },
+    {
+     "severity": "High",
+     "case": "S112: `try`-`except`-`continue` detected, consider logging the exception",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "S506: Probable use of unsafe loader `Loader` with `yaml.load`. Allows instantiation of arbitrary objects. Consider `yaml.safe_load`.",
+     "fix": "Fix the code at the file:line shown (rule docs: https://docs.astral.sh/ruff/rules/); 'ruff check --fix' repairs auto-fixable rules.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "S602: `subprocess` call with `shell=True` identified, security issue",
+     "fix": "Use parameterized queries only; validate and length-limit input.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "S307: Use of possibly insecure function; consider using `ast.literal_eval`",
+     "fix": "Use parameterized queries only; validate and length-limit input.",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "task": "Resilience & DR Test",
+   "ok": true,
+   "seconds": 0.0,
+   "pass": 0,
+   "fail": 0,
+   "occurrences": 0,
+   "skip": 1,
+   "levels": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/resilience-dr-test.html",
+   "top": []
+  },
+  {
+   "task": "SAST IaC",
+   "ok": true,
+   "seconds": 0.0,
+   "pass": 0,
+   "fail": 0,
+   "occurrences": 0,
+   "skip": 1,
+   "levels": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/sast-iac.html",
+   "top": []
+  },
+  {
+   "task": "Secrets, Certificate & Token Management",
+   "ok": false,
+   "seconds": 0.5,
+   "pass": 65,
+   "fail": 10,
+   "occurrences": 10,
+   "skip": 0,
+   "levels": {
+    "Critical": 3,
+    "High": 2,
+    "Medium": 1,
+    "Minor": 4,
+    "Warning": 0
+   },
+   "result": "Result: 10 check(s) failed",
+   "report": "reports/secrets-certificate-token-management.html",
+   "top": [
+    {
+     "severity": "Critical",
+     "case": "7 possible secret(s): ['dockerized_labs/sde/app.py:9 (Password in URL)', 'dockerized_labs/sensitive_data_exposure/entrypoint.sh:11 (Hard-coded credential)', 'dockerized_labs/insuff",
+     "fix": "Move the secret to a secret store (SSM SecureString, Secrets Manager, Vault), rotate it and load it from the environment at runtime.",
+     "count": 1
+    },
+    {
+     "severity": "Critical",
+     "case": "secrets in git history (rotate them, then purge history): {'Hard-coded credential': 4, 'Password in URL': 3, 'AWS access key id': 1, 'Stripe live key': 1}",
+     "fix": "Rotate every exposed secret now, then purge it from history (git filter-repo) and add a pre-commit secret scan.",
+     "count": 1
+    },
+    {
+     "severity": "Critical",
+     "case": "framework SECRET_KEY is not hard-coded",
+     "fix": "Move the secret to a secret store (SSM SecureString, Secrets Manager, Vault), rotate it and load it from the environment at runtime.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "dockerized_labs/sec_misconfig/Dockerfile: no secrets baked into the image (ENV/ARG)",
+     "fix": "Remove secrets from ENV/ARG; inject them at run time (secret mount or environment).",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "passwords/secrets are not hashed with MD5/SHA-1",
+     "fix": "Reissue the certificate / CSR signed with SHA-256 or stronger.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": ".gitignore does not exclude ['.tfstate', '.key', '.pem', '.p12', '.tfvars'] (PEM files can hold private keys)",
+     "fix": "Add the listed patterns to .gitignore so secret files cannot be committed.",
+     "count": 1
+    },
+    {
+     "severity": "Minor",
+     "case": "plain ==/!= comparison of secrets (timing leak): [('password', '==', 'password'), ('password', '==', 'password')]",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 1
+    },
+    {
+     "severity": "Minor",
+     "case": "session cookies are Secure",
+     "fix": "Always verify JWT signatures with a pinned algorithm list and require exp.",
+     "count": 1
+    },
+    {
+     "severity": "Minor",
+     "case": "session cookies are HttpOnly",
+     "fix": "Always verify JWT signatures with a pinned algorithm list and require exp.",
+     "count": 1
+    },
+    {
+     "severity": "Minor",
+     "case": "checkout does not leave the token on disk",
+     "fix": "Always verify JWT signatures with a pinned algorithm list and require exp.",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "task": "Security Scanner",
+   "ok": false,
+   "seconds": 5.4,
+   "pass": 0,
+   "fail": 14,
+   "occurrences": 14,
+   "skip": 0,
+   "levels": {
+    "Critical": 1,
+    "High": 6,
+    "Medium": 7,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/security-scanner.html",
+   "top": [
+    {
+     "severity": "Critical",
+     "case": "SAST-01 Hard-coded secrets and keys (A02:2021 Cryptographic Failures): 14 occurrence(s).",
+     "fix": "Move secrets to a vault or environment variables and rotate any exposed key.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "TLS-01 Application served over HTTPS (A02:2021 Cryptographic Failures): Target uses plain HTTP; traffic can be read or changed.",
+     "fix": "Serve the application only over HTTPS with a valid certificate.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "FUN-06 Login forms are protected (A07:2021 Identification and Authentication Failures): Login form weaknesses found.",
+     "fix": "Serve login over HTTPS, use autocomplete=current-password, add MFA and lockout/rate limits.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "SAST-03 Shell command injection risk (A03:2021 Injection): 8 occurrence(s).",
+     "fix": "Avoid shell=True / os.system; pass argument lists and validate input.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "SAST-04 Dynamic code execution (eval/exec) (A03:2021 Injection): 2 occurrence(s).",
+     "fix": "Remove eval/exec on data; use safe parsers (json, ast.literal_eval).",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "SAST-05 Unsafe deserialization (A08:2021 Software and Data Integrity Failures): 5 occurrence(s).",
+     "fix": "Never unpickle/unserialize untrusted data; use yaml.safe_load and JSON.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "SAST-11 Ruff security rules (flake8-bandit) (A03:2021 Injection): 95 Ruff security finding(s).",
+     "fix": "Fix or justify each finding.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "HDR-01 Content-Security-Policy present (A05:2021 Security Misconfiguration): content-security-policy header missing.",
+     "fix": "Add a Content-Security-Policy that allows only your own resources.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "CK-02 Cookies have the HttpOnly flag (A07:2021 Identification and Authentication Failures): 5 cookie(s) missing it: csrftoken, csrftoken, csrftoken, csrftoken, csrftoken",
+     "fix": "Add HttpOnly to session cookies.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "INJ-26 Host header injection (A05:2021 Security Misconfiguration): Attacker-supplied Host is reflected.",
+     "fix": "Use a fixed, configured host name for links and redirects; ignore the Host header.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "FUN-07 No outdated JavaScript libraries (A06:2021 Vulnerable and Outdated Components): 5 outdated library reference(s).",
+     "fix": "Upgrade front-end libraries; track them with a software bill of materials.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "SAST-07 Weak hashing or ciphers (MD5, SHA1, DES, RC4, ECB) (A02:2021 Cryptographic Failures): 3 occurrence(s).",
+     "fix": "Use SHA-256+ for integrity, bcrypt/argon2 for passwords, AES-GCM for encryption.",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "task": "TLS Handshake Test",
+   "ok": true,
+   "seconds": 0.0,
+   "pass": 0,
+   "fail": 0,
+   "occurrences": 0,
+   "skip": 1,
+   "levels": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Minor": 0,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/tls-handshake-test.html",
+   "top": []
+  },
+  {
+   "task": "Unit Tests",
+   "ok": false,
+   "seconds": 133.0,
+   "pass": 282,
+   "fail": 15,
+   "occurrences": 157,
+   "skip": 202,
+   "levels": {
+    "Critical": 0,
+    "High": 7,
+    "Medium": 6,
+    "Minor": 2,
+    "Warning": 0
+   },
+   "result": "",
+   "report": "reports/unit-tests.html",
+   "top": [
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestIntegrity::test_dockerignore_keeps_secrets_out",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 25
+    },
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestSecurity::test_runs_as_non_root_user",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 25
+    },
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestSecurity::test_hardened_run_options",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 25
+    },
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestIntegrity::test_python_dependencies_pinned",
+     "fix": "Pin actions / images to a version tag or commit SHA.",
+     "count": 2
+    },
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestSecurity::test_no_secrets_baked_into_image",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestSecurity::test_no_privileged_or_host_access",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 1
+    },
+    {
+     "severity": "High",
+     "case": "test_containers.py::TestSecurity::test_runtime_user_is_not_root",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "test_containers.py::TestCapacity::test_healthcheck_timing_reasonable",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 25
+    },
+    {
+     "severity": "Medium",
+     "case": "test_containers.py::TestCapacity::test_resource_limits_set_or_documented",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 25
+    },
+    {
+     "severity": "Medium",
+     "case": "test_containers.py::TestScaling::test_production_server_with_workers",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 22
+    },
+    {
+     "severity": "Medium",
+     "case": "test_containers.py::TestRegistry::test_ci_builds_and_pushes_image",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 1
+    },
+    {
+     "severity": "Medium",
+     "case": "test_containers.py::TestRegistry::test_push_uses_immutable_tag",
+     "fix": "See the log lines around this check, correct the cause and run the task again.",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}
