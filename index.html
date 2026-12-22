@@ -93,7 +93,8 @@
 <tr><td><b>Security Scanner</b></td><td>The web address (URL) of the running application</td><td>Enter the URL and confirm that you own it or have written permission to test it.</td></tr>
 </tbody></table></div>
   <h3 id="logs">Where the test logs are kept on GitHub</h3>
-  <p>Each scan saves its logs with its own run, in the private AppSecPrune repository. They are kept for <b>30 days</b>, then GitHub deletes them.</p>
+  <p><b>Quickest way:</b> open <a href="https://github.com/MahbubHaq/AppSecPrune/tree/scan-results" rel="noopener">AppSecPrune, branch <b>scan-results</b></a>, find the project in the status table and press <b>log</b> beside a Feature Task. The last 20 scans of each project are kept there.</p>
+  <p>The complete set of files is also saved with each run for <b>30 days</b>, then GitHub deletes it:</p>
   <ol>
     <li>Sign in to GitHub with an account that has access to the repository.</li>
     <li>Open <a href="https://github.com/MahbubHaq/AppSecPrune/actions" rel="noopener">AppSecPrune &rsaquo; Actions</a> and select <b>AppSecPrune scan</b>.</li>

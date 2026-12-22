@@ -49,3 +49,4 @@ td.num{text-align:center}
 .tk{display:block;line-height:1.35}.tk b{font-weight:600}.tk small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .st{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.3px;margin-left:6px;white-space:nowrap}
 .st.ready{color:#1a7f37}.st.input{color:#b26a00}.st.na{color:#5b6b7d}.lead2{margin:0 0 8px}
+.loghelp{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;font-size:14px}.loghelp h3{margin:0 0 8px}.loghelp ol{margin:6px 0 10px;padding-left:22px}.loghelp code{overflow-wrap:anywhere}

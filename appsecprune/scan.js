@@ -309,6 +309,25 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  function saveLog() {
+    const who = S.get();
+    const lines = (id) => [...$(id).children].map((e) => e.textContent);
+    const text = ["AppSecPrune browser edition log", `Visitor : ${who ? who.name : "-"}`, `Project : ${folder}`, `Saved   : ${new Date().toLocaleString()}`, "", "=== Output ===", ...lines("log")];
+    results.forEach((r) => {
+      text.push("", `=== ${r.task}: ${r.pass} passed, ${r.fail} failed ===`);
+      r.checks.forEach((c) => {
+        text.push(`${c.status === "FAIL" ? `FAIL [${c.severity}]` : c.status === "SKIP" ? "NEEDS PROGRAM" : c.status}  ${c.title}${c.where ? `  (${c.where})` : ""}`);
+        if (c.fix) text.push(`      How to correct: ${c.fix}`);
+      });
+    });
+    text.push("", "=== Network requests ===", ...lines("net"));
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([text.join("\r\n")], { type: "text/plain" }));
+    a.download = `AppSecPrune-${folder.replace(/[^\w.-]+/g, "_")}-log.txt`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
   $("all").addEventListener("click", () => setAll(true));
   $("none").addEventListener("click", () => setAll(false));
   $("agree").addEventListener("change", refresh);
@@ -316,6 +335,7 @@
   $("runall").addEventListener("click", () => start(true));
   $("runsel").addEventListener("click", () => start(false));
   $("save").addEventListener("click", save);
+  $("savelog").addEventListener("click", saveLog);
   S.onChange(refresh);
   refresh();
 })();

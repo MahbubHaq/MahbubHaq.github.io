@@ -68,7 +68,22 @@
         <div class="kpis" id="kpis"></div>
         <h3>Results: select a feature to open it</h3>
         <div id="details"></div>
-        <div class="actions"><button class="btn primary" id="save" type="button">Download report</button></div>
+        <div class="actions"><button class="btn primary" id="save" type="button">Download report</button>
+          <button class="btn light" id="savelog" type="button">Download log</button></div>
+        <div class="loghelp" id="logfiles">
+          <h3>How to access the log files</h3>
+          <p><b>This run, on this page:</b> press <b>Download log</b>. Your browser saves a text file named
+            <code>AppSecPrune-&hellip;-log.txt</code>, usually in your <b>Downloads</b> folder. It has the output, every check and the
+            network requests. Nothing is stored on GitHub, so download it before you close or reload this page.</p>
+          <p><b>Full scans run on GitHub</b> (repository owner only, sign in first):</p>
+          <ol>
+            <li>Open <a href="https://github.com/MahbubHaq/AppSecPrune/tree/scan-results" target="_blank" rel="noopener">AppSecPrune, branch <b>scan-results</b></a>.</li>
+            <li>Find your project in the status table.</li>
+            <li>Press <b>log</b> beside a Feature Task to read its log file.</li>
+          </ol>
+          <p class="fine">That repository is private. Without access, GitHub shows "404 page not found".
+            <a href="../#logs">More about the logs</a>.</p>
+        </div>
       </div>
     </div>
   </div>
