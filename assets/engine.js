@@ -180,9 +180,12 @@
     },
     "API Test": (files, o) => {
       const colls = files.filter((f) => /\.json$/i.test(f.path) && (/(^|\/)(api-tests|collections|postman)\//i.test(f.path) || /collection/i.test(base(f.path))));
-      const routes = [];
-      for (const f of files.filter((x) => x.text && CODE.test(x.path) && !TESTFILE.test(x.path)))
-        for (const m of f.text.matchAll(/(?:@\w+\.(route|get|post|put|patch|delete)|\b(?:app|router)\.(get|post|put|patch|delete))\(\s*['"`](\/[^'"`]*)['"`]/g)) routes.push([m[3], `${f.path}:${lineOf(f.text, m.index)}`]);
+      let routes = [];
+      for (const f of files.filter((x) => x.text && CODE.test(x.path) && !TESTFILE.test(x.path))) {
+        const pre = (/Blueprint\([^)]*url_prefix\s*=\s*['"](\/[^'"]*)['"]/.exec(f.text) || ["", ""])[1].replace(/\/$/, "");
+        for (const m of f.text.matchAll(/(?:@\w+\.(route|get|post|put|patch|delete)|\b(?:app|router)\.(get|post|put|patch|delete))\(\s*['"`](\/[^'"`]*)['"`]/g)) routes.push([pre + m[3], `${f.path}:${lineOf(f.text, m.index)}`]);
+      }
+      if (routes.some(([p]) => /^\/api(\/|$)/.test(p))) routes = routes.filter(([p]) => /^\/api(\/|$)/.test(p)); // the others are web pages
       if (!colls.length && !routes.length) return;
       o.info(`${s(routes.length, "API route")} found in the code`);
       const reqs = [];
@@ -256,7 +259,7 @@
         [/\bAIza[0-9A-Za-z_-]{35}\b/, "High", "Google API key"], [/-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/, "Critical", "private key"],
         [/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, "High", "JWT token"],
         [/^\s*SECRET_KEY\s*=\s*['"][^'"{$<]{8,}['"]/, "Critical", "framework SECRET_KEY"],
-        [/(password|passwd|api_?key|secret|token)['"]?\s*[:=]\s*['"](?!change|example|your|xxx|test|dummy|placeholder|password|\*|<|\$|\{|%)[^'"\s]{8,}['"]/i, "High", "password or key"],
+        [/(password|passwd|api_?key|secret|token)(?!\s+:')['"]?\s*[:=]\s*['"](?!change|example|your|xxx|test|dummy|placeholder|password|\*|<|\$|\{|%)[^'"\s]{8,}['"]/i, "High", "password or key"],
       ];
       const seen = new Set();
       let n = 0;

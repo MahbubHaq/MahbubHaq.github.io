@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://api.osv.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com https://api.osv.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Run all checks on your project · AppSecPrune</title>
 <link rel="stylesheet" href="../assets/site.css">
@@ -21,7 +21,7 @@
 <div class="hero slim"><div class="wrap">
   <span class="tag light">Browser edition</span>
   <h1>Run all checks on your project</h1>
-  <p class="lead">Choose a folder and test it with all 12 features. Your files are read in this browser and are not uploaded.</p>
+  <p class="lead">Paste a GitHub address or choose a folder, and test it with all 12 features. Files are read in this browser and are not uploaded.</p>
 </div></div>
 
 <section class="demo"><div class="wrap">
@@ -31,10 +31,14 @@
     <aside class="panel" id="setup">
       <h3>1. Your name</h3>
       <div data-session-gate></div>
-      <h3>2. Project folder</h3>
-      <div id="pickbox"><button class="btn light wide" id="pick" type="button" disabled>Choose a folder</button>
+      <h3>2. Project</h3>
+      <div id="pickbox"><label class="fine" for="repo">Public GitHub project address</label>
+        <div class="verify"><input type="text" id="repo" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/project">
+          <button class="btn light" id="getrepo" type="button" disabled>Open</button></div>
+        <p class="fine">or a folder on this computer:</p>
+        <button class="btn light wide" id="pick" type="button" disabled>Choose a folder</button>
         <input type="file" id="dir" webkitdirectory multiple hidden>
-        <p class="fine" id="picked" aria-live="polite">Choose the top folder of your project.</p></div>
+        <p class="fine" id="picked" aria-live="polite">No project chosen yet.</p></div>
       <h3>3. Features to run</h3>
       <div id="tasks" class="tasks"></div>
       <div class="sel"><button type="button" class="link" id="all">Select all</button> &middot; <button type="button" class="link" id="none">Clear</button></div>

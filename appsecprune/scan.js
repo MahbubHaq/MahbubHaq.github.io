@@ -1,6 +1,6 @@
 "use strict";
 // Run all checks on the visitor's own folder. Files are read in the browser. The only outside calls are the GitHub
-// registration check and, if switched on, package names and versions to OSV.dev.
+// registration check, the files of a public GitHub project if its address is given and, if switched on, package names and versions to OSV.dev.
 (function () {
   const $ = (id) => document.getElementById(id);
   const E = window.APSPEngine;
@@ -16,6 +16,7 @@
   let folder = "";
   let verified = false;
   let running = false;
+  let loading = false;
   let results = [];
 
   E.names.forEach((n) => {
@@ -70,16 +71,16 @@
 
   function missing() {
     if (!S.get()) return ["Next: enter your name.", document.querySelector("[data-session-gate]")];
-    if (!files) return ["Next: choose your project folder.", $("pickbox")];
+    if (!files) return ["Next: give a GitHub address or choose your project folder.", $("pickbox")];
     if (!$("agree").checked) return ["Next: accept the terms.", $("agree").closest("label")];
     if (!verified) return ["Next: register with GitHub, then verify your username.", $("user").closest(".verify")];
     return null;
   }
   function refresh() {
     const m = missing();
-    $("pick").disabled = !S.get() || running;
-    $("runall").disabled = running;
-    $("runsel").disabled = running || !!m || !chosen().length;
+    $("pick").disabled = $("getrepo").disabled = !S.get() || running || loading;
+    $("runall").disabled = running || loading;
+    $("runsel").disabled = running || loading || !!m || !chosen().length;
     $("need").textContent = running ? "Running\u2026" : m ? m[0] : "Ready to run.";
     if (!m || !m[1].classList.contains("todo")) document.querySelectorAll(".todo").forEach((e) => e.classList.remove("todo"));
   }
@@ -95,14 +96,18 @@
     run();
   }
 
-  async function load(list, name) {
+  async function load(list, name, limit) {
     $("picked").textContent = "Reading\u2026";
     const out = [];
     let big = 0;
-    for (const [path, get] of list) {
-      if (!TEXT.test(path) && !NAMEONLY.test(path)) continue;
-      if (out.length >= LIMIT) { $("picked").textContent = `More than ${LIMIT} files. Choose one project's folder.`; files = null; refresh(); return; }
-      const f = await get();
+    const use = list.filter(([p]) => TEXT.test(p) || NAMEONLY.test(p));
+    if (use.length > (limit || LIMIT)) { $("picked").textContent = `More than ${limit || LIMIT} files. Choose one project's folder.`; files = null; refresh(); return; }
+    for (let i = 0; i < use.length; i += 8) {
+      if (i) $("picked").textContent = `Reading\u2026 ${i} of ${use.length} files`;
+      const got = await Promise.all(use.slice(i, i + 8).map(([p, get]) => (DATA.test(p) ? null : get())));
+      for (const [k, f] of got.entries()) await keep(use[i + k][0], f);
+    }
+    async function keep(path, f) {
       if (DATA.test(path)) out.push({ path });
       else if (f.size > MAX) big++;
       else {
@@ -116,6 +121,38 @@
     if (files) S.log(`Folder chosen: ${name} (${out.length} files)`);
     refresh();
   }
+  // A public GitHub project: one request for the list of files, then one for each file that the checks read.
+  async function openRepo() {
+    const m = /^(?:https:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([\w.-]{1,100})(?:\/(.*))?$/.exec($("repo").value.trim().replace(/[?#].*$/, "").replace(/\/+$/, ""));
+    const name = m && m[2].replace(/\.git$/, "");
+    if (!m || /^\.*$/.test(name)) { $("picked").textContent = "Enter an address such as https://github.com/owner/project"; return; }
+    const tail = (m[3] || "").split("/").map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+    const ref = tail[0] === "tree" && tail[1] ? tail[1] : "HEAD";
+    const sub = tail[0] === "tree" && tail.length > 2 ? `${tail.slice(2).join("/")}/` : "";
+    const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+    files = null;
+    loading = true;
+    refresh();
+    $("picked").textContent = "Reading the list of files from GitHub\u2026";
+    try {
+      const r = await net(`https://api.github.com/repos/${m[1]}/${enc(name)}/git/trees/${encodeURIComponent(ref)}?recursive=1`);
+      if (r.status === 403 || r.status === 429) throw new Error("GitHub's hourly limit was reached. Try again later, or choose a folder.");
+      if (!r.ok) throw new Error("GitHub did not find that project or branch, or it is private. For a private project, choose its folder on your computer.");
+      const tree = await r.json();
+      if (tree.truncated) throw new Error("This project is too large to read from GitHub. Choose its folder on your computer.");
+      const list = tree.tree.filter((f) => f.type === "blob" && f.mode !== "120000" && f.path.startsWith(sub) && !f.path.split("/").slice(0, -1).some((x) => SKIP.has(x)));
+      await load(list.map((f) => [f.path.slice(sub.length), async () => {
+        if (f.size > MAX) return { size: f.size };
+        const g = await net(`https://raw.githubusercontent.com/${m[1]}/${enc(name)}/${tree.sha}/${enc(f.path)}`);
+        if (!g.ok) throw new Error("GitHub did not send every file. Try again.");
+        return g.blob();
+      }]), `${m[1]}/${name}${sub ? `/${sub.slice(0, -1)}` : ""}`, 1500);
+    } catch (e) { files = null; $("picked").textContent = e instanceof TypeError ? "GitHub could not be reached." : e.message; }
+    loading = false;
+    refresh();
+  }
+  $("getrepo").addEventListener("click", openRepo);
+  $("repo").addEventListener("keydown", (e) => { if (e.key === "Enter" && !$("getrepo").disabled) openRepo(); });
   async function walk(dir, prefix, out) {
     for await (const [n, h] of dir.entries()) {
       if (h.kind === "file") out.push([prefix + n, () => h.getFile()]);
