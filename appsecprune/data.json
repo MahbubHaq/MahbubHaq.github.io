@@ -3,7 +3,7 @@
   "name": "pygoat",
   "url": "https://github.com/adeyosemanputra/pygoat"
  },
- "generated": "2026-12-22 00:11:20 UTC",
+ "generated": "2026-12-22 02:48:37 UTC",
  "levels": [
   "Critical",
   "High",
@@ -12,16 +12,16 @@
   "Warning"
  ],
  "totals": {
-  "PASS": 355,
+  "PASS": 356,
   "FAIL": 350,
   "SKIP": 207,
   "Critical": 28,
   "High": 151,
-  "Medium": 127,
-  "Minor": 44,
+  "Medium": 128,
+  "Minor": 43,
   "Warning": 214
  },
- "occurrences": 1096,
+ "occurrences": 1097,
  "tasks": [
   {
    "task": "API Test",
@@ -175,19 +175,19 @@
   {
    "task": "Dependency & Container Scan (Snyk-style)",
    "ok": false,
-   "seconds": 124.6,
+   "seconds": 146.8,
    "pass": 7,
-   "fail": 243,
-   "occurrences": 411,
+   "fail": 244,
+   "occurrences": 413,
    "skip": 0,
    "levels": {
     "Critical": 24,
     "High": 111,
-    "Medium": 98,
+    "Medium": 99,
     "Minor": 10,
     "Warning": 0
    },
-   "result": "Result: FAILED - 411 issues (41 critical, 151 high); fail threshold: high",
+   "result": "Result: FAILED - 413 issues (41 critical, 151 high); fail threshold: high",
    "report": "reports/dependency-container-scan-snyk-style.html",
    "top": [
     {
@@ -477,7 +477,7 @@
   {
    "task": "Security Scanner",
    "ok": false,
-   "seconds": 5.4,
+   "seconds": 5.9,
    "pass": 0,
    "fail": 14,
    "occurrences": 14,
@@ -588,16 +588,16 @@
   {
    "task": "Unit Tests",
    "ok": false,
-   "seconds": 133.0,
-   "pass": 282,
-   "fail": 15,
-   "occurrences": 157,
+   "seconds": 208.8,
+   "pass": 283,
+   "fail": 14,
+   "occurrences": 156,
    "skip": 202,
    "levels": {
     "Critical": 0,
     "High": 7,
     "Medium": 6,
-    "Minor": 2,
+    "Minor": 1,
     "Warning": 0
    },
    "result": "",
