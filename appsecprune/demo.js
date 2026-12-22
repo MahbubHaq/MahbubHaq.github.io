@@ -30,7 +30,7 @@
       const list = r.ok ? await r.json() : [];
       verified = list.some((i) => !i.pull_request && /^Demo access/i.test(i.title));
       if (verified) S.log(`GitHub registration verified: ${user}`);
-      msg.textContent = verified ? `Registered as ${user}. You can launch the demo.` : "No registration found for that username. Submit the form first, then verify again.";
+      msg.textContent = verified ? `Registered as ${user}. You can run the checks.` : "No registration found for that username. Submit the form first, then verify again.";
     } catch (e) {
       msg.textContent = e.message || "GitHub could not be reached. Try again.";
     }
@@ -48,6 +48,32 @@
 
   function refresh() {
     $("launch").disabled = running || !S.get() || !verified || !$("agree").checked || chosen().length === 0;
+    const m = missing();
+    $("runall").disabled = running || !DATA;
+    $("need").textContent = running ? "Running\u2026" : m ? m[0] : "Ready to run.";
+    if (!m || !m[1].classList.contains("todo")) document.querySelectorAll(".todo").forEach((e) => e.classList.remove("todo"));
+  }
+
+  // What still has to be done before a run: [message, element to go to], or null when ready.
+  function missing() {
+    if (!S.get()) return ["Next: enter your name and start a session.", document.querySelector("[data-session-gate]")];
+    if (!$("agree").checked) return ["Next: accept the terms.", $("agree").closest("label")];
+    if (!verified) return ["Next: register with GitHub, then verify your username.", $("user").closest(".verify")];
+    return null;
+  }
+
+  function runAll() {
+    const m = missing();
+    if (m) {
+      document.querySelectorAll(".todo").forEach((e) => e.classList.remove("todo"));
+      m[1].classList.add("todo");
+      m[1].scrollIntoView({ behavior: "smooth", block: "center" });
+      const f = m[1].querySelector("input");
+      if (f) f.focus({ preventScroll: true });
+      return;
+    }
+    $("tasks").querySelectorAll("input:not(:disabled)").forEach((c) => (c.checked = true));
+    run();
   }
 
   function buildSetup() {
@@ -74,6 +100,7 @@
     $("check").addEventListener("click", verify);
     $("user").addEventListener("keydown", (e) => { if (e.key === "Enter") verify(); });
     $("launch").addEventListener("click", run);
+    $("runall").addEventListener("click", runAll);
     $("again").addEventListener("click", () => { $("results").classList.add("hidden"); run(); });
     S.onChange(refresh);
     refresh();

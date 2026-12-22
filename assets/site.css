@@ -76,3 +76,7 @@ ol.run li>b{display:block;color:var(--navy2);margin-bottom:4px}ol.run span{font-
 [data-session-gate]{margin:0 0 16px}[data-session-gate] .fine2{margin-top:6px}.session-ok{margin:0;font-size:15px;overflow-wrap:anywhere}#check{scroll-margin-top:120px}
 @media (max-width:860px){.session-bar{position:static}.session-bar ol{left:0;right:auto}}
 #logs{scroll-margin-top:120px}
+.appwin{border:1px solid #9fb3cc;border-radius:10px;overflow:hidden;margin:22px 0;background:#fff;box-shadow:var(--shadow)}.appbar{display:flex;align-items:center;gap:14px;background:#1f3a5f;color:#fff;padding:12px 18px}
+.appbar .appstat{margin-left:auto;font-size:13px;color:#c9d6e8}.appbtn{background:#1f6fe0;font-weight:700;padding:9px 18px;border-radius:4px;outline:3px solid #ffd34d;outline-offset:3px;white-space:nowrap}.appwin p{margin:0;padding:12px 18px;font-size:14px;color:var(--muted)}
+.demobar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:#1f3a5f;color:#fff;border-radius:12px;padding:14px 20px;margin:0 0 22px}.demobar #need{margin-left:auto;font-size:14.5px;color:#dbe6f5}
+.todo{outline:3px solid #ffb703;outline-offset:6px;border-radius:6px}

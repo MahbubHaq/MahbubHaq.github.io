@@ -21,12 +21,14 @@
   <span class="tag light">Live demo</span>
   <h1>AppSecPrune</h1>
   <p class="lead">Replay a real AppSecPrune scan of <b>PyGoat</b>, an application built to be insecure for security
-    training. Pick the Feature Tasks, launch, and watch the results arrive. It replays recorded results; nothing is scanned.</p>
+    training. Press <b>Run all checks</b> and watch the results arrive. It replays recorded results; nothing is scanned.</p>
 </div></div>
 
 <section class="demo"><div class="wrap">
   <div class="quick"><b>How to use this demo:</b> 1. Enter your name and look at the task statuses. 2. Accept the terms. 3. Register with GitHub and verify
-    your username. 4. Press <b>Launch scan</b>. 5. Open the summary report. <a href="../guide.html">How to scan a real project folder</a></div>
+    your username. 4. Press <b>Run all checks</b>, or choose tasks and press <b>Run selected</b>. 5. Open the summary report. <a href="../guide.html">How to scan a real project folder</a></div>
+  <div class="demobar"><b>AppSecPrune demo</b><span id="need" aria-live="polite">Loading&hellip;</span>
+    <button class="btn primary" id="runall" type="button" disabled>&#9654; Run all checks</button></div>
   <div class="console-grid">
     <aside class="panel" id="setup">
       <h3>Your session</h3>
@@ -47,7 +49,7 @@
       <div class="verify"><input type="text" id="user" maxlength="39" autocomplete="off" spellcheck="false" placeholder="Your GitHub username" aria-label="Your GitHub username">
         <button class="btn light" id="check" type="button">Verify</button></div>
       <p class="fine" id="vmsg" aria-live="polite">Submit the form, then verify your username to unlock the demo.</p>
-      <button class="btn primary wide" id="launch" disabled>&#9654; Launch scan</button>
+      <button class="btn primary wide" id="launch" disabled>&#9654; Run selected</button>
       <p class="fine">Recorded run: <span id="when">&hellip;</span></p>
     </aside>
 
@@ -56,7 +58,7 @@
         <h3 id="status">Ready</h3>
         <div class="bar"><div id="progress"></div></div>
       </div>
-      <div id="log" class="log" aria-live="polite"><div class="muted">Select Feature Tasks, accept the terms and press Launch.</div></div>
+      <div id="log" class="log" aria-live="polite"><div class="muted">Select Feature Tasks, accept the terms and press Run all checks.</div></div>
       <div id="results" class="results hidden">
         <div class="kpis" id="kpis"></div>
         <div class="sevbar" id="sevbar" title="Unique failures by severity"></div>
