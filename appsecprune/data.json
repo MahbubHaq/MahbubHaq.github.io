@@ -25,6 +25,8 @@
  "tasks": [
   {
    "task": "API Test",
+   "state": "na",
+   "input": "no app/app.py (Flask User API layout)",
    "ok": true,
    "seconds": 0.0,
    "pass": 0,
@@ -44,6 +46,8 @@
   },
   {
    "task": "Certificate-Check",
+   "state": "ready",
+   "input": "no certificate files - check passes",
    "ok": true,
    "seconds": 0.1,
    "pass": 0,
@@ -63,6 +67,8 @@
   },
   {
    "task": "Code Quality (SonarQube-style)",
+   "state": "ready",
+   "input": "116 Python files",
    "ok": false,
    "seconds": 0.1,
    "pass": 1,
@@ -155,6 +161,8 @@
   },
   {
    "task": "DB Test",
+   "state": "na",
+   "input": "no app/app.py (Flask User API layout)",
    "ok": true,
    "seconds": 0.0,
    "pass": 0,
@@ -174,6 +182,8 @@
   },
   {
    "task": "Dependency & Container Scan (Snyk-style)",
+   "state": "ready",
+   "input": "packages, Dockerfile",
    "ok": false,
    "seconds": 146.8,
    "pass": 7,
@@ -266,6 +276,8 @@
   },
   {
    "task": "Python Lint",
+   "state": "ready",
+   "input": "116 Python files",
    "ok": false,
    "seconds": 0.0,
    "pass": 0,
@@ -358,6 +370,8 @@
   },
   {
    "task": "Resilience & DR Test",
+   "state": "na",
+   "input": "no app/app.py or infrastructure files",
    "ok": true,
    "seconds": 0.0,
    "pass": 0,
@@ -377,6 +391,8 @@
   },
   {
    "task": "SAST IaC",
+   "state": "na",
+   "input": "no .tf files",
    "ok": true,
    "seconds": 0.0,
    "pass": 0,
@@ -396,6 +412,8 @@
   },
   {
    "task": "Secrets, Certificate & Token Management",
+   "state": "ready",
+   "input": "source, config and git history",
    "ok": false,
    "seconds": 0.5,
    "pass": 65,
@@ -476,6 +494,8 @@
   },
   {
    "task": "Security Scanner",
+   "state": "ready",
+   "input": "URL http://127.0.0.1:18080",
    "ok": false,
    "seconds": 5.9,
    "pass": 0,
@@ -568,6 +588,8 @@
   },
   {
    "task": "TLS Handshake Test",
+   "state": "na",
+   "input": "needs a private key and its password - run it from the desktop dashboard",
    "ok": true,
    "seconds": 0.0,
    "pass": 0,
@@ -587,6 +609,8 @@
   },
   {
    "task": "Unit Tests",
+   "state": "ready",
+   "input": "Docker files -> container test cases",
    "ok": false,
    "seconds": 208.8,
    "pass": 283,

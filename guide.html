@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How AppSecPrune works · Mohammad Mahbubul Haq</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">M. Mahbubul <span>Haq</span></a>
+  <nav><a href="guide.html">How it works</a><a href="./#projects">Projects</a><a href="appsecprune/">Demo</a><a href="https://github.com/MahbubHaq" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<section><div class="wrap"><div class="legal guide">
+<h2>How AppSecPrune works</h2>
+<p class="sub">Choose a project folder, check what each task needs, then run. You can see the same steps in the <a href="appsecprune/">live demo</a>.</p>
+
+<p class="notice">This guide is for the author and for people with written permission to use AppSecPrune. It is not available for public
+distribution or execution. Visitors can use the demo. See the <a href="terms.html">Terms of Use</a>.</p>
+
+<div class="quick"><h3>The 5 steps</h3><ol><li><b>Start.</b> Open AppSecPrune and press <b>Run all checks</b>.</li><li><b>Choose the project folder.</b> Select the top folder of the application you want to test.</li><li><b>Check the inputs.</b> Each Feature Task shows READY, NEEDS INPUT or NOT APPLICABLE. Fill in what is missing and press <b>Re-check</b>.</li><li><b>Run.</b> Press <b>Run selected</b>. Every READY task runs, one after another.</li><li><b>Read the report.</b> Press <b>Summary</b>. Fix Critical and High findings first.</li></ol><p>To scan a running web application as well, open the <b>Security Scanner</b>, enter its URL and confirm that you have permission to test it.</p></div>
+<h3>Choose the project folder</h3>
+<ol>
+<li>Start AppSecPrune and press <b>Run all checks</b>.</li>
+<li>Select the <b>top folder</b> of the application: the one that contains its source code, <code>Dockerfile</code> and <code>requirements.txt</code>. Do not select a folder inside it.</li>
+</ol>
+<p>A typical folder looks like this. You need only the parts your application really has.</p>
+<pre>my-project/              &lt;- select this folder
+  app/app.py             API and database tests
+  tests/test_app.py      unit tests
+  api-tests/users.json   API collection
+  requirements.txt       packages to check
+  Dockerfile             container tests
+  infra/main.tf          Terraform checks
+  .venv/                 the project's own Python packages</pre>
+
+<h3>Check that every task has its input</h3>
+<p>A window opens and lists every Feature Task with what was found in the folder:</p>
+<ul>
+<li><span class="badge r">READY</span> The input was found. The task can run.</li>
+<li><span class="badge i">NEEDS INPUT</span> Something is missing. Read the reason, fill it in, then press <b>Re-check</b>.</li>
+<li><span class="badge n">NOT APPLICABLE</span> The project has nothing for this task to test. This is not an error.</li>
+<li><span class="badge m">MANUAL</span> The task has its own window, such as the Security Scanner. Start it from the main screen.</li>
+</ul>
+<p><b>Only READY tasks can be selected.</b> A task with missing information cannot run by mistake.</p>
+
+<h3>Run and read the report</h3>
+<ol>
+<li>If your industry is regulated, choose it on the main screen before you start: Banking, Healthcare, Telecom or Government.</li>
+<li>Press <b>Run selected</b>. The tasks run one after another.</li>
+<li>Press <b>Summary</b> to open the report. Fix Critical and High findings first. Each finding includes how to correct it.</li>
+</ol>
+
+<h3 id="tasks">What each task needs</h3>
+<div class="tw"><table><thead><tr><th>Feature Task</th><th>What it looks for in the folder</th><th>What you do</th></tr></thead><tbody>
+<tr><td><b>Unit Tests</b></td><td>Test files named <code>test_*.py</code> or <code>*_test.py</code>, or a <code>Dockerfile</code> / compose file</td><td>Put the project's Python packages in <code>.venv</code> inside the folder. Docker is needed for the container run tests.</td></tr>
+<tr><td><b>API Test</b></td><td><code>app/app.py</code> and an API collection (<code>.json</code>)</td><td>Put the collection in <code>api-tests</code>, <code>collections</code> or <code>postman</code>, or choose it with <b>API document...</b></td></tr>
+<tr><td><b>DB Test</b></td><td><code>app/app.py</code></td><td>Nothing to enter. It uses a temporary database, not yours.</td></tr>
+<tr><td><b>Certificate-Check</b></td><td>Certificate and key files, if there are any</td><td>Set the minimum days left before expiry (30 by default).</td></tr>
+<tr><td><b>Secrets, Certificate &amp; Token Management</b></td><td>The project folder</td><td>Nothing to enter. Keep the <code>.git</code> folder if the history should be checked too.</td></tr>
+<tr><td><b>TLS Handshake Test</b></td><td>A certificate, its private key, the common name and the key password</td><td>Press <b>Set up...</b> and fill in the window. Desktop only.</td></tr>
+<tr><td><b>Python Lint</b></td><td>Python files (<code>.py</code>)</td><td>Nothing to enter.</td></tr>
+<tr><td><b>Code Quality</b></td><td>Python files (<code>.py</code>)</td><td>Nothing to enter.</td></tr>
+<tr><td><b>SAST IaC</b></td><td>Terraform files (<code>.tf</code>)</td><td>Nothing to enter. Terraform must be installed for the format and validate checks.</td></tr>
+<tr><td><b>Dependency &amp; Container Scan</b></td><td>Python files, a <code>Dockerfile</code> or Terraform files</td><td>Nothing to enter. Package names and versions are sent to the public OSV.dev vulnerability service.</td></tr>
+<tr><td><b>Resilience &amp; DR Test</b></td><td><code>app/app.py</code> or Terraform files</td><td>Nothing to enter.</td></tr>
+<tr><td><b>Security Scanner</b></td><td>The web address (URL) of the running application</td><td>Enter the URL and confirm that you own it or have written permission to test it.</td></tr>
+</tbody></table></div>
+
+<h3>Running it on GitHub instead</h3>
+<p>On GitHub you give a repository address instead of a folder. Only the author can start these runs.</p>
+<ol>
+<li>Open <b>Actions</b>, then <b>AppSecPrune scan</b>, then <b>Run workflow</b>.</li>
+<li>Enter the public repository address and its branch.</li>
+<li>Choose the industry, and whether to build and scan the application.</li>
+</ol>
+<p>The project is downloaded and checked for malware before anything runs. The same input rules apply. The TLS Handshake Test is not available there.</p>
+
+<h3>If a task does not run</h3>
+<ul>
+<li><b>It says NOT APPLICABLE but should not:</b> you may have selected the wrong folder level, or the file has a different name or place than the table shows.</li>
+<li><b>Unit tests fail with a missing module:</b> install the project's packages in its own <code>.venv</code>.</li>
+<li><b>The report shows INPUT ISSUE:</b> the message names what is missing. Add it and run the task again.</li>
+</ul>
+<p class="actions"><a class="btn primary" href="appsecprune/">&#9654; Try the demo</a></p>
+</div></div></section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Mohammad Mahbubul Haq. All rights reserved.</span>
+  <span><a href="./">Home</a> · <a href="appsecprune/">Demo</a></span>
+</div></footer>
+</body>
+</html>

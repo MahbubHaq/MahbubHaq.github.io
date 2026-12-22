@@ -45,3 +45,7 @@ td.num{text-align:center}
 @media (max-width:900px){.console-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
 .verify{display:flex;gap:8px;margin:10px 0 0}.verify input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px}
 #launch{margin-top:14px}
+.tasks label{align-items:flex-start}.tasks input{margin-top:4px}
+.tk{display:block;line-height:1.35}.tk b{font-weight:600}.tk small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.st{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.3px;margin-left:6px;white-space:nowrap}
+.st.ready{color:#1a7f37}.st.input{color:#b26a00}.st.na{color:#5b6b7d}.lead2{margin:0 0 8px}
