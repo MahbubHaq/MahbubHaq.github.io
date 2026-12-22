@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mohammad Mahbubul Haq · Cybersecurity &amp; Infrastructure</title>
 <meta name="description" content="Cybersecurity and IT infrastructure projects by Mohammad Mahbubul Haq, including the AppSecPrune security and compliance testing platform.">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/session.js" defer></script>
+<script src="assets/checker.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -39,8 +41,20 @@
     <li><b>Read the report</b><span>Press <b>Summary</b>. Fix Critical and High findings first.</span></li>
   </ol>
   <p class="sub small">To scan a running web application as well, open the <b>Security Scanner</b>, enter its URL and confirm that you have permission to test it.</p>
-  <p><a class="btn primary" href="appsecprune/">&#9654; Try it in the demo</a> &nbsp;<a class="btn light" href="guide.html">Printable guide</a></p>
+  <p><a class="btn primary" href="appsecprune/">&#9654; Try it in the demo</a> &nbsp;<a class="btn light" href="#check">Check your folder</a> &nbsp;<a class="btn light" href="guide.html">Printable guide</a></p>
   <div class="guide">
+  <div class="checker" id="check">
+    <h3>Check your project folder</h3>
+    <p>Choose your project's top folder to see which Feature Tasks are ready for it. This checks file names in your browser.
+      <b>Nothing is uploaded, no file is opened and no scan is run.</b></p>
+    <div data-session-gate></div>
+    <button class="btn primary" id="chk-btn" type="button" disabled>Choose a folder</button>
+    <input type="file" id="chk-input" webkitdirectory multiple hidden>
+    <p class="fine2">Some browsers ask to "upload" the folder. That is the browser's own wording; this page sends nothing.</p>
+    <p id="chk-msg" class="chk-msg" aria-live="polite"></p>
+    <p id="chk-hint" class="notice" hidden></p>
+    <div id="chk-result" class="tw" hidden><table id="chk-table"><thead><tr><th>Feature Task</th><th>Status</th><th>What was found or is needed</th></tr></thead><tbody></tbody></table></div>
+  </div>
   <h3>Which folder to choose</h3>
   <p>Select the top folder, not a folder inside it. You need only the parts your application really has.</p>
   <pre>my-project/              &lt;- select this folder

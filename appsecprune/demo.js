@@ -10,6 +10,7 @@
   };
   let DATA = null;
   let running = false;
+  const S = window.APSPSession;
   let verified = false;
   const REPO = "MahbubHaq/MahbubHaq.github.io";
 
@@ -28,6 +29,7 @@
       if (r.status === 403 || r.status === 429) throw new Error("GitHub's hourly limit was reached. Try again later.");
       const list = r.ok ? await r.json() : [];
       verified = list.some((i) => !i.pull_request && /^Demo access/i.test(i.title));
+      if (verified) S.log(`GitHub registration verified: ${user}`);
       msg.textContent = verified ? `Registered as ${user}. You can launch the demo.` : "No registration found for that username. Submit the form first, then verify again.";
     } catch (e) {
       msg.textContent = e.message || "GitHub could not be reached. Try again.";
@@ -45,7 +47,7 @@
   const chosen = () => [...document.querySelectorAll("#tasks input:checked")].map((i) => DATA.tasks[+i.value]);
 
   function refresh() {
-    $("launch").disabled = running || !verified || !$("agree").checked || chosen().length === 0;
+    $("launch").disabled = running || !S.get() || !verified || !$("agree").checked || chosen().length === 0;
   }
 
   function buildSetup() {
@@ -73,12 +75,13 @@
     $("user").addEventListener("keydown", (e) => { if (e.key === "Enter") verify(); });
     $("launch").addEventListener("click", run);
     $("again").addEventListener("click", () => { $("results").classList.add("hidden"); run(); });
+    S.onChange(refresh);
     refresh();
   }
 
   async function run() {
     const tasks = chosen();
-    if (!tasks.length || !verified || !$("agree").checked) return;
+    if (!tasks.length || !S.get() || !verified || !$("agree").checked) return;
     running = true;
     refresh();
     $("results").classList.add("hidden");
@@ -86,6 +89,8 @@
     $("progress").style.width = "0%";
     $("status").textContent = "Running…";
     line(`AppSecPrune · target: ${DATA.target.name} · ${tasks.length} Feature Task(s)`, "info");
+    line(`Session: ${S.get().name} \u00b7 ${S.get().id}`, "info");
+    S.log(`Demo started: ${tasks.length} Feature Task(s) on the recorded ${DATA.target.name} scan`);
     line("[GATE] Malware scan (ClamAV) of the target … clean", "ok");
     await wait(500);
     for (let i = 0; i < tasks.length; i++) {
@@ -98,7 +103,8 @@
       $("progress").style.width = `${Math.round(((i + 1) / tasks.length) * 100)}%`;
     }
     line("[DONE] Summary report written", "info");
-    $("status").textContent = "Scan complete";
+    $("status").textContent = S.get() ? `Scan complete for ${S.get().name}` : "Scan complete";
+    S.log(`Demo finished: ${tasks.filter((t) => t.ok).length} of ${tasks.length} task(s) passed`);
     show(tasks);
     running = false;
     refresh();

@@ -63,3 +63,15 @@ ol.run li::before{content:counter(r);display:grid;place-items:center;width:34px;
 ol.run li>b{display:block;color:var(--navy2);margin-bottom:4px}ol.run span{font-size:14.5px;color:var(--muted)}
 .quick{background:#eaf3ff;border:1px solid #bcd6f7;border-radius:12px;padding:16px 20px;margin:0 0 22px}.quick h3{margin-top:0}.guide .quick{margin-top:22px}
 @media (max-width:860px){ol.run{grid-template-columns:1fr}nav a{font-size:14px}}
+.checker{border:2px solid #bcd6f7;background:#f7fbff;border-radius:var(--radius);padding:24px;margin:28px 0}.guide .checker h3{margin-top:0}
+.fine2{font-size:13px;color:var(--muted);margin:10px 0 0}.chk-msg{font-weight:600;color:var(--navy2)}.chk-msg:empty{display:none}#check{scroll-margin-top:76px}[hidden]{display:none!important}
+.session-bar{position:sticky;top:60px;z-index:19;background:#eaf3ff;border-bottom:1px solid #bcd6f7;font-size:14px}
+.session-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding-top:9px;padding-bottom:9px}.session-bar .who{margin-right:auto;overflow-wrap:anywhere}
+.session-bar details{position:relative}.session-bar summary{cursor:pointer;color:#1c64c9}
+.session-bar ol{position:absolute;right:0;top:26px;width:min(360px,86vw);max-height:260px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin:0;padding:12px 14px;list-style:none}
+.session-bar li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.session-bar li:last-child{border:0}
+.session-bar .link{background:none;border:0;color:#1c64c9;cursor:pointer;padding:0;font:inherit}
+.session-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.session-form label{font-size:14px;font-weight:600;flex:1 1 180px;max-width:320px}
+.session-form input{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+[data-session-gate]{margin:0 0 16px}[data-session-gate] .fine2{margin-top:6px}.session-ok{margin:0;font-size:15px;overflow-wrap:anywhere}#check{scroll-margin-top:120px}
+@media (max-width:860px){.session-bar{position:static}.session-bar ol{left:0;right:auto}}
