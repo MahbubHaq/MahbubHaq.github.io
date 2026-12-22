@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>How AppSecPrune works · Mohammad Mahbubul Haq</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/session.js" defer></script>
+<script src="assets/checker.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -19,19 +20,44 @@
 <h2>How AppSecPrune works</h2>
 <p class="sub">Choose a project folder, check what each task needs, then run. You can see the same steps in the <a href="appsecprune/">live demo</a>.</p>
 
-<p class="notice">This guide is for the author and for people with written permission to use AppSecPrune. It is not available for public
-distribution or execution. Visitors can use the demo. See the <a href="terms.html">Terms of Use</a>.</p>
+<p class="notice"><b>Visitors</b> can check a folder on this page and use the demo. Running the program is for the author and people with written permission. See the <a href="terms.html">Terms of Use</a>.</p>
 
-<div class="quick"><h3>The 5 steps</h3><ol><li><b>Start.</b> On your computer, open the AppSecPrune folder and double-click <code>run_appsecprune.bat</code>. In the window that opens, press the blue <b>Run all checks</b> button at the <b>top right</b>.</li><li><b>Choose the project folder.</b> Select the top folder of the application you want to test.</li><li><b>Check the inputs.</b> Each Feature Task shows READY, NEEDS INPUT or NOT APPLICABLE. Fill in what is missing and press <b>Re-check</b>.</li><li><b>Run.</b> Press <b>Run selected</b>. Every READY task runs, one after another.</li><li><b>Read the report.</b> Press <b>Summary</b>. Fix Critical and High findings first.</li></ol><p>To scan a running web application as well, open the <b>Security Scanner</b>, enter its URL and confirm that you have permission to test it.</p></div>
+<div class="quick"><h3>The 5 steps in the program</h3><p>No program? <a href="#folder">Check your folder on this page</a> or <a href="appsecprune/">watch a recorded scan</a>.</p><ol><li><b>Start.</b> On your computer, open the AppSecPrune folder and double-click <code>run_appsecprune.bat</code>. In the window that opens, press the blue <b>Run all checks</b> button at the <b>top right</b>.</li><li><b>Choose the project folder.</b> Select the top folder of the application you want to test.</li><li><b>Check the inputs.</b> Each Feature Task shows READY, NEEDS INPUT or NOT APPLICABLE. Fill in what is missing and press <b>Re-check</b>.</li><li><b>Run.</b> Press <b>Run selected</b>. Every READY task runs, one after another.</li><li><b>Read the report.</b> Press <b>Summary</b>. Fix Critical and High findings first.</li></ol><p>To scan a running web application as well, open the <b>Security Scanner</b>, enter its URL and confirm that you have permission to test it.</p></div>
 <div class="appwin" role="img" aria-label="AppSecPrune window: the Run all checks button is at the top right"><div class="appbar"><b>AppSecPrune</b><span class="appstat">Ready.</span><span class="appbtn">&#9654; Run all checks</span></div><p>AppSecPrune program on your computer. The button is at the top right.</p></div>
   <p class="notice"><b>On this website:</b> the <a href="appsecprune/">demo page</a> has the same <b>Run all checks</b> button. It replays a recorded scan. To scan your own project folder, use the program.</p>
 
-<h3>Choose the project folder</h3>
+<h3 id="folder">Choose the project folder</h3>
+<p>There are two ways. Pick the one that fits you.</p>
+<div class="way"><h4>A. On this web page (nothing to install)</h4>
+<p>This shows which Feature Tasks your project is ready for. It does not run them.</p>
 <ol>
-<li>Double-click <code>run_appsecprune.bat</code> and press <b>Run all checks</b> at the top right.</li>
-<li>Select the <b>top folder</b> of the application: the one that contains its source code, <code>Dockerfile</code> and <code>requirements.txt</code>. Do not select a folder inside it.</li>
+<li>In the box below, type your name and press <b>Start session</b>.</li>
+<li>Press <b>Choose a folder</b>. A folder window opens.</li>
+<li>Click your project's top folder once, then confirm with the window's button (<b>Select Folder</b> or <b>Upload</b>).</li>
+<li>Read the list that appears. It shows each task's status and what is missing.</li>
 </ol>
-<p>Not sure? <a href="./#check">Check your folder</a> on the home page. Nothing is uploaded.</p>
+  <div class="checker" id="check">
+    <h4>Try it here</h4>
+    <p><b>Nothing is uploaded, no file is opened and no scan is run.</b> Only file names are read, in your browser.</p>
+    <div data-session-gate></div>
+    <button class="btn primary" id="chk-btn" type="button" disabled>Choose a folder</button>
+    <input type="file" id="chk-input" webkitdirectory multiple hidden>
+    <p class="fine2">Some browsers ask to "upload" the folder. That is the browser's own wording; this page sends nothing.</p>
+    <p id="chk-msg" class="chk-msg" aria-live="polite"></p>
+    <p id="chk-hint" class="notice" hidden></p>
+    <div id="chk-result" class="tw" hidden><table id="chk-table"><thead><tr><th>Feature Task</th><th>Status</th><th>What was found or is needed</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div>
+<div class="way"><h4>B. In the AppSecPrune program (runs the tasks)</h4>
+<p>For the author and people with written permission who have the program on their computer.</p>
+<ol>
+<li>Open the AppSecPrune folder in File Explorer and double-click <code>run_appsecprune.bat</code>. The AppSecPrune window opens.</li>
+<li>At the top right of that window, press the blue <b>Run all checks</b> button. A folder window opens.</li>
+<li>Click your project's top folder once, then press <b>Select Folder</b>.</li>
+<li>A list of the Feature Tasks opens. Continue with the next section.</li>
+</ol></div>
+<h4>Which folder is the top folder?</h4>
+<p>The one that contains the source code, <code>Dockerfile</code> and <code>requirements.txt</code>. Do not choose a folder inside it.</p>
 <p>A typical folder looks like this. You need only the parts your application really has.</p>
 <pre>my-project/              &lt;- select this folder
   app/app.py             API and database tests
@@ -78,7 +104,7 @@ distribution or execution. Visitors can use the demo. See the <a href="terms.htm
 <h3>Running it on GitHub instead</h3>
 <p>On GitHub you give a repository address instead of a folder. Only the author can start these runs.</p>
 <ol>
-<li>Open <b>Actions</b>, then <b>AppSecPrune scan</b>, then <b>Run workflow</b>.</li>
+<li>Open <a href="https://github.com/MahbubHaq/AppSecPrune/actions/workflows/appsecprune.yml" rel="noopener">AppSecPrune scan</a> and press <b>Run workflow</b>.</li>
 <li>Enter the public repository address and its branch.</li>
 <li>Choose the industry, and whether to build and scan the application.</li>
 </ol>
