@@ -60,7 +60,7 @@ distribution or execution. Visitors can use the demo. See the <a href="terms.htm
 <div class="tw"><table><thead><tr><th>Feature Task</th><th>What it looks for in the folder</th><th>What you do</th></tr></thead><tbody>
 <tr><td><b>Unit Tests</b></td><td>Test files named <code>test_*.py</code> or <code>*_test.py</code>, or a <code>Dockerfile</code> / compose file</td><td>Put the project's Python packages in <code>.venv</code> inside the folder. Docker is needed for the container run tests.</td></tr>
 <tr><td><b>API Test</b></td><td><code>app/app.py</code> and an API collection (<code>.json</code>)</td><td>Put the collection in <code>api-tests</code>, <code>collections</code> or <code>postman</code>, or choose it with <b>API document...</b></td></tr>
-<tr><td><b>DB Test</b></td><td><code>app/app.py</code></td><td>Nothing to enter. It uses a temporary database, not yours.</td></tr>
+<tr><td><b>DB Test</b></td><td>Identifies the database from connection settings, code, containers, Terraform and packages: PostgreSQL, MySQL/MariaDB, SQL Server, Oracle, SQLite, MongoDB, Redis and others</td><td>Nothing, if the type is stated. If not, add an example URL to <code>.env.example</code>. Your real database is never contacted.</td></tr>
 <tr><td><b>Certificate-Check</b></td><td>Certificate and key files, if there are any</td><td>Set the minimum days left before expiry (30 by default).</td></tr>
 <tr><td><b>Secrets, Certificate &amp; Token Management</b></td><td>The project folder</td><td>Nothing to enter. Keep the <code>.git</code> folder if the history should be checked too.</td></tr>
 <tr><td><b>TLS Handshake Test</b></td><td>A certificate, its private key, the common name and the key password</td><td>Press <b>Set up...</b> and fill in the window. Desktop only.</td></tr>
@@ -81,7 +81,26 @@ distribution or execution. Visitors can use the demo. See the <a href="terms.htm
 </ol>
 <p>The project is downloaded and checked for malware before anything runs. The same input rules apply. The TLS Handshake Test is not available there.</p>
 
-<h3>If a task does not run</h3>
+<h3 id="logs">Where the test logs are kept on GitHub</h3>
+  <p>Each scan saves its logs with its own run, in the private AppSecPrune repository. They are kept for <b>30 days</b>, then GitHub deletes them.</p>
+  <ol>
+    <li>Sign in to GitHub with an account that has access to the repository.</li>
+    <li>Open <a href="https://github.com/MahbubHaq/AppSecPrune/actions" rel="noopener">AppSecPrune &rsaquo; Actions</a> and select <b>AppSecPrune scan</b>.</li>
+    <li>Select the run you want. The newest is at the top.</li>
+    <li>Scroll down to <b>Artifacts</b> and select <b>appsecprune-logs</b> to download the ZIP file.</li>
+    <li>Extract it and open <code>AppSecPrune_Summary.html</code>.</li>
+  </ol>
+  <pre>AppSecPrune_Summary.html      start here: all results
+logs/DB Test/                 one folder for each Feature Task
+  DB Test.log                 full output
+  DB Test_testdoc.html        readable report
+  DB Test_testdoc.json        same results as data
+security-reports/             scanner reports
+clamav.txt                    malware scan result</pre>
+  <p>To watch a scan as it runs, open the run and select its job. Each step shows its live output.</p>
+  <p><b>Visitors:</b> the repository is private, so GitHub shows "404 page not found" without access. You can open the
+    <a href="appsecprune/reports/summary.html">sample report</a> instead.</p>
+  <h3>If a task does not run</h3>
 <ul>
 <li><b>It says NOT APPLICABLE but should not:</b> you may have selected the wrong folder level, or the file has a different name or place than the table shows.</li>
 <li><b>Unit tests fail with a missing module:</b> install the project's packages in its own <code>.venv</code>.</li>

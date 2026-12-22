@@ -21,6 +21,8 @@
       const dir = parts.length > 1 ? parts[parts.length - 2].toLowerCase() : "";
       return /\.json$/i.test(p) && (["api-tests", "collections", "postman"].includes(dir) || /collection/i.test(name(p)));
     });
+    const sqlite = files.find((p) => /\.(db|sqlite3?)$/i.test(p));
+    const code = count(/\.(py|js|ts|mjs|cjs|jsx|tsx|java|kt|cs|go|rb|php|rs|scala|tf|ya?ml|toml|properties|prisma)$|^(package\.json|requirements.*\.txt|pom\.xml|\.env.*)$/i);
     const pyFiles = n(py, "Python file");
     const tfFiles = n(tf, "Terraform file");
     const has = [py && "packages", docker && "Dockerfile", tf && "Terraform"].filter(Boolean);
@@ -34,7 +36,9 @@
       "API Test": !app ? na("No app/app.py in the chosen folder")
         : coll ? ready(`app/app.py and ${coll}`)
           : ["input", "Add an API collection (.json) to an api-tests, collections or postman folder"],
-      "DB Test": app ? ready("app/app.py, tested with a temporary database") : na("No app/app.py in the chosen folder"),
+      "DB Test": sqlite ? ready(`SQLite file found: ${sqlite}`)
+        : code ? ["auto", "AppSecPrune reads the project's settings and code to identify the database"]
+          : na("No source code or settings files"),
       "Certificate-Check": ready(certs ? n(certs, "certificate or key file") : "No certificate files, so the check passes"),
       "Secrets, Certificate & Token Management": ready("Source code and configuration" + (app ? ", and app/app.py" : "")),
       "TLS Handshake Test": ["input", "Choose a certificate, its private key, the common name and the key password in AppSecPrune"],
@@ -60,8 +64,8 @@
 
   const $ = (id) => document.getElementById(id);
   const LIMIT = 200000;
-  const WORD = { ready: "READY", input: "NEEDS INPUT", na: "NOT APPLICABLE", manual: "MANUAL" };
-  const BADGE = { ready: "r", input: "i", na: "n", manual: "m" };
+  const WORD = { ready: "READY", input: "NEEDS INPUT", na: "NOT APPLICABLE", manual: "MANUAL", auto: "CHECKED AT RUN" };
+  const BADGE = { ready: "r", input: "i", na: "n", manual: "m", auto: "m" };
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -73,7 +77,7 @@
     const body = $("chk-table").querySelector("tbody");
     body.textContent = "";
     const result = detect(paths);
-    const total = { ready: 0, input: 0, na: 0, manual: 0 };
+    const total = { ready: 0, input: 0, na: 0, manual: 0, auto: 0 };
     for (const [task, [state, why]] of Object.entries(result)) {
       total[state]++;
       const tr = el("tr");
@@ -87,7 +91,7 @@
     const who = window.APSPSession.get();
     window.APSPSession.log(`Folder checked: ${folder} (${total.ready} ready, ${total.input} need input)`);
     $("chk-msg").textContent = paths.length
-      ? `${who ? who.name + " \u00b7 " : ""}${folder}: ${total.ready} ready, ${total.input} need input, ${total.manual} manual, ${total.na} not applicable.`
+      ? `${who ? who.name + " \u00b7 " : ""}${folder}: ${total.ready} ready, ${total.input} need input, ${total.manual} manual, ${total.auto ? total.auto + " checked at run, " : ""}${total.na} not applicable.`
       : `${folder} has no files to check. Choose the folder that holds the source code.`;
     const hint = betterFolder(paths);
     $("chk-hint").hidden = !hint;

@@ -75,3 +75,4 @@ ol.run li>b{display:block;color:var(--navy2);margin-bottom:4px}ol.run span{font-
 .session-form input{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
 [data-session-gate]{margin:0 0 16px}[data-session-gate] .fine2{margin-top:6px}.session-ok{margin:0;font-size:15px;overflow-wrap:anywhere}#check{scroll-margin-top:120px}
 @media (max-width:860px){.session-bar{position:static}.session-bar ol{left:0;right:auto}}
+#logs{scroll-margin-top:120px}
